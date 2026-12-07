@@ -1,0 +1,2061 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sorteo Solidario $1000 - A beneficio de Josman Lugo</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@700;800;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#040d21',
+                            900: '#0D2B5B',
+                            800: '#10285e',
+                            700: '#1a3a82',
+                        },
+                        gold: {
+                            400: '#FFD200',
+                            500: '#eab308',
+                            600: '#ca8a04',
+                        },
+                        crimson: {
+                            500: '#ef4444',
+                            600: '#D61C1C',
+                            700: '#b91c1c',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 3s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-4px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Estilos personalizados complementarios */
+        body {
+            background-color: #f1f5f9;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .text-stroke-navy {
+            -webkit-text-stroke: 1.5px #0a193c;
+            text-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+        }
+        .text-stroke-white {
+            -webkit-text-stroke: 1px #ffffff;
+        }
+        .ticket-grid {
+            display: grid;
+            grid-template-columns: repeat(10, minmax(0, 1fr));
+            gap: 0.35rem;
+        }
+        @media (min-width: 640px) {
+            .ticket-grid {
+                gap: 0.5rem;
+            }
+        }
+        .ticket-btn {
+            aspect-ratio: 1 / 1;
+            transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .ticket-btn:active {
+            transform: scale(0.92);
+        }
+        /* Ocultar barra de scroll en filtros horizontales */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Estilo limpio para captura / vista limpia */
+        body.clean-snapshot-mode .hide-on-snapshot {
+            display: none !important;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased pb-28">
+
+    <!-- Notificación Toast Flotante -->
+    <div id="toast-container" class="fixed top-4 right-4 left-4 sm:left-auto sm:w-80 z-50 pointer-events-none flex flex-col gap-2"></div>
+
+    <!-- Barra Superior de Navegación / Admin Toggle -->
+    <nav class="bg-navy-950 text-white border-b border-navy-800 sticky top-0 z-30 shadow-md hide-on-snapshot">
+        <div class="max-w-4xl mx-auto px-4 py-2.5 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-gold-400 text-navy-950 font-display font-black text-sm shadow">
+                    ❤️
+                </span>
+                <span class="font-display font-bold text-sm sm:text-base tracking-tight text-gold-400">
+                    JOSMAN LUGO
+                </span>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <!-- Indicador de Modo Admin activo -->
+                <span id="admin-badge" class="hidden items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-400/40">
+                    <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Admin
+                </span>
+
+                <!-- Botón Modo Admin -->
+                <button id="btn-toggle-admin" onclick="handleAdminButtonClick()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-navy-800 hover:bg-navy-700 text-slate-200 border border-navy-700 transition cursor-pointer">
+                    <i data-lucide="lock" id="admin-lock-icon" class="w-3.5 h-3.5 text-gold-400"></i>
+                    <span id="admin-btn-text">Modo Admin</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ENCABEZADO HERO INSPIRADO EN EL FLYER -->
+    <header class="relative overflow-hidden bg-gradient-to-br from-navy-900 via-navy-800 to-blue-900 text-white shadow-xl">
+        <!-- Decoración de fondo -->
+        <div class="absolute inset-0 opacity-15 pointer-events-none" style="background-image: radial-gradient(#fde047 1px, transparent 1px); background-size: 20px 20px;"></div>
+        <div class="absolute -top-24 -right-24 w-64 h-64 bg-blue-500 rounded-full mix-blend-multiply filter blur-3xl opacity-30 pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-64 h-64 bg-gold-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 pointer-events-none"></div>
+
+        <div class="relative max-w-4xl mx-auto px-4 pt-6 pb-8 sm:py-10">
+            <!-- Etiqueta superior -->
+            <div class="flex justify-center mb-3">
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-gold-400 text-xs sm:text-sm font-bold tracking-wide uppercase">
+                    🤝 Cada aporte cuenta • Apoyo Solidario
+                </span>
+            </div>
+
+            <!-- Título y Premio Principal -->
+            <div class="text-center">
+                <h1 class="font-display font-black text-3xl sm:text-5xl tracking-tight uppercase leading-none drop-shadow-md">
+                    <span class="text-white">Sorteo</span>
+                    <span class="text-gold-400 block sm:inline"> Solidario</span>
+                </h1>
+
+                <!-- Banner Premio 1000$ -->
+                <div class="mt-4 inline-flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 bg-gradient-to-r from-gold-400 via-yellow-300 to-gold-400 text-navy-950 px-6 py-2.5 rounded-2xl shadow-lg border-2 border-white transform -rotate-1">
+                    <span class="text-xs sm:text-sm font-extrabold uppercase tracking-wider bg-navy-900 text-white px-2.5 py-0.5 rounded-lg">
+                        Premio Único
+                    </span>
+                    <span class="font-display font-black text-4xl sm:text-5xl text-crimson-600 tracking-tight drop-shadow-sm">
+                        1000$
+                    </span>
+                </div>
+            </div>
+
+            <!-- Tarjeta del Beneficiario -->
+            <div class="mt-6 max-w-2xl mx-auto bg-navy-950/75 backdrop-blur-md border border-blue-400/30 rounded-2xl p-4 sm:p-5 text-center shadow-inner">
+                <p class="text-xs uppercase tracking-widest text-blue-300 font-semibold">A beneficio de</p>
+                <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-white mt-0.5">
+                    Josman Lugo
+                </h2>
+                <p class="mt-2 text-sm sm:text-base text-slate-200 leading-relaxed">
+                    "Quien tuvo un accidente y requiere ser operado por su <span class="text-gold-400 font-bold underline decoration-crimson-500 decoration-2 underline-offset-2">fractura en el brazo</span>"
+                </p>
+            </div>
+
+            <!-- Detalles del Sorteo y Valor del Boleto -->
+            <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-2xl mx-auto">
+                <!-- Fecha y Lotería -->
+                <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-3.5 flex items-center gap-3.5">
+                    <div class="w-12 h-12 rounded-xl bg-gold-400 text-navy-950 flex items-center justify-center shrink-0 shadow-md">
+                        <i data-lucide="calendar-clock" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <p class="text-[11px] uppercase tracking-wider text-blue-200 font-semibold">Fecha del Sorteo</p>
+                        <p class="font-display font-extrabold text-lg text-gold-400 leading-tight">12 de Diciembre</p>
+                        <p class="text-xs text-white font-medium mt-0.5">Lotería del Táchira (Triple A) • 10:10 PM</p>
+                    </div>
+                </div>
+
+                <!-- Valor del Boleto -->
+                <div class="bg-gradient-to-r from-crimson-600 to-crimson-700 border border-red-400/40 rounded-2xl p-3.5 flex items-center justify-between shadow-md">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-xl bg-white/15 text-white flex items-center justify-center shrink-0">
+                            <i data-lucide="ticket" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <p class="text-[11px] uppercase tracking-wider text-red-100 font-semibold">Valor del Boleto</p>
+                            <p class="text-xs text-red-100 mt-0.5">¡Apoya y participa!</p>
+                        </div>
+                    </div>
+                    <div class="bg-white text-crimson-700 font-display font-black text-3xl px-3.5 py-1 rounded-xl shadow">
+                        20$
+                    </div>
+                </div>
+            </div>
+
+            <!-- Responsables -->
+            <div class="mt-4 text-center">
+                <span class="inline-block bg-gold-400/95 text-navy-950 text-xs sm:text-sm font-bold px-4 py-1.5 rounded-full shadow">
+                    Responsables: Rosmary Contreras y Leidy Contreras
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="max-w-4xl mx-auto px-4 -mt-4 relative z-10 space-y-6">
+
+        <!-- PANEL DE CONTROL ADMINISTRADOR (Visible solo cuando Admin está activo) -->
+        <section id="admin-panel" class="hidden bg-amber-50 border-2 border-amber-400 rounded-2xl shadow-lg p-4 sm:p-5 space-y-4 hide-on-snapshot">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-amber-200 pb-3">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-amber-500 animate-ping"></span>
+                        <h3 class="font-display font-extrabold text-lg text-navy-950">Panel de Control Administrativo</h3>
+                    </div>
+                    <p class="text-xs text-slate-700 mt-0.5">Toca cualquier número en el tablero para asignar comprador y vendedor/encargado.</p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="openBuyersModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-navy-900 hover:bg-navy-800 text-white shadow-sm cursor-pointer">
+                        <i data-lucide="users" class="w-4 h-4 text-gold-400"></i>
+                        Control Ventas y Encargados
+                    </button>
+                    <button onclick="toggleSnapshotMode()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm cursor-pointer">
+                        <i data-lucide="camera" class="w-4 h-4"></i>
+                        Vista Captura
+                    </button>
+                </div>
+            </div>
+
+            <!-- Resumen Financiero Rápido -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                <div class="bg-white rounded-xl p-3 border border-amber-200">
+                    <span class="text-[11px] font-semibold text-slate-500 block">Disponibles</span>
+                    <span id="admin-stat-available" class="font-display font-extrabold text-xl text-emerald-600">32</span>
+                </div>
+                <div class="bg-white rounded-xl p-3 border border-amber-200">
+                    <span class="text-[11px] font-semibold text-slate-500 block">Vendidos</span>
+                    <span id="admin-stat-sold" class="font-display font-extrabold text-xl text-navy-900">68</span>
+                </div>
+                <div class="bg-white rounded-xl p-3 border border-amber-200">
+                    <span class="text-[11px] font-semibold text-slate-500 block">Apartados (Pend.)</span>
+                    <span id="admin-stat-reserved" class="font-display font-extrabold text-xl text-amber-600">0</span>
+                </div>
+                <div class="bg-white rounded-xl p-3 border border-amber-200">
+                    <span class="text-[11px] font-semibold text-slate-500 block">Efectivo Recaudado</span>
+                    <span id="admin-stat-revenue" class="font-display font-extrabold text-xl text-blue-700">$1,360</span>
+                </div>
+            </div>
+
+            <!-- Resumen de Ventas por Vendedor / Encargado -->
+            <div class="bg-white rounded-xl p-3.5 border border-amber-200 space-y-2.5">
+                <div class="flex items-center justify-between">
+                    <h4 class="text-xs font-extrabold uppercase tracking-wider text-navy-900 flex items-center gap-1.5">
+                        <i data-lucide="user-check" class="w-4 h-4 text-amber-600"></i>
+                        Resumen por Vendedor / Encargado (Efectivo a entregar)
+                    </h4>
+                    <span class="text-[11px] text-slate-400 font-medium">Boleto = $20</span>
+                </div>
+                <div id="sellers-summary-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2">
+                    <!-- Generado dinámicamente por JS -->
+                </div>
+            </div>
+
+            <!-- Herramientas de Respaldo y Exportación -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="copySummaryToClipboard()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-800 font-semibold border border-slate-300 cursor-pointer">
+                        <i data-lucide="clipboard-list" class="w-3.5 h-3.5 text-blue-600"></i>
+                        Copiar Resumen Texto
+                    </button>
+                    <button onclick="exportCSV()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-800 font-semibold border border-slate-300 cursor-pointer">
+                        <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5 text-emerald-600"></i>
+                        Exportar Excel (CSV)
+                    </button>
+                    <button onclick="exportJSON()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-800 font-semibold border border-slate-300 cursor-pointer">
+                        <i data-lucide="download" class="w-3.5 h-3.5 text-blue-600"></i>
+                        Respaldo JSON
+                    </button>
+                    <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-800 font-semibold border border-slate-300 cursor-pointer">
+                        <i data-lucide="upload" class="w-3.5 h-3.5 text-amber-600"></i>
+                        Importar JSON
+                        <input type="file" id="import-json-input" accept=".json" class="hidden" onchange="importJSON(event)">
+                    </label>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <button onclick="openChangePinModal()" class="text-slate-600 hover:text-navy-900 underline font-medium cursor-pointer">
+                        Cambiar PIN
+                    </button>
+                    <span class="text-slate-300">|</span>
+                    <button onclick="openResetConfirmModal()" class="text-crimson-600 hover:text-crimson-700 underline font-medium cursor-pointer">
+                        Reiniciar Tablero
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- BARRA FLOTANTE PARA SALIR DE VISTA CAPTURA -->
+        <div id="snapshot-exit-bar" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-50 bg-navy-950/90 text-white px-4 py-2 rounded-full shadow-2xl border border-gold-400 flex items-center gap-3">
+            <span class="text-xs font-semibold">📸 Modo Captura Limpia activo</span>
+            <button onclick="toggleSnapshotMode()" class="px-3 py-1 rounded-full bg-gold-400 text-navy-950 text-xs font-extrabold cursor-pointer">
+                Salir
+            </button>
+        </div>
+
+        <!-- TABLERO DE 100 NÚMEROS (00 AL 99) -->
+        <section class="bg-white rounded-2xl shadow-md border border-slate-200 p-4 sm:p-6">
+            <!-- Encabezado y Contadores -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+                <div>
+                    <h3 class="font-display font-extrabold text-xl text-navy-900 flex items-center gap-2">
+                        <i data-lucide="grid" class="w-5 h-5 text-crimson-600"></i>
+                        Tablero de Números (00 - 99)
+                    </h3>
+                    <p id="board-subtitle" class="text-xs sm:text-sm text-slate-500 mt-0.5">
+                        Selecciona los números disponibles que deseas apartar
+                    </p>
+                </div>
+
+                <!-- Contadores en tiempo real -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <div class="flex items-center gap-1.5 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                        <span class="text-xs font-semibold text-emerald-900">Disponibles:</span>
+                        <span id="count-available" class="font-display font-extrabold text-sm text-emerald-700">32</span>
+                    </div>
+                    <div class="flex items-center gap-1.5 bg-slate-100 border border-slate-200 px-3 py-1.5 rounded-xl">
+                        <span class="text-xs">🙏</span>
+                        <span class="text-xs font-semibold text-slate-700">Vendidos:</span>
+                        <span id="count-sold" class="font-display font-extrabold text-sm text-navy-900">68</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Barra de Progreso Solidaria -->
+            <div class="mt-4">
+                <div class="flex justify-between text-xs font-bold mb-1.5">
+                    <span class="text-navy-900">Progreso del Sorteo</span>
+                    <span id="progress-percent" class="text-crimson-600">68% completado</span>
+                </div>
+                <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden border border-slate-200 p-0.5">
+                    <div id="progress-bar" class="h-full bg-gradient-to-r from-navy-800 via-blue-600 to-emerald-500 rounded-full transition-all duration-500" style="width: 68%;"></div>
+                </div>
+            </div>
+
+            <!-- Filtros y Leyenda -->
+            <div class="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hide-on-snapshot">
+                <!-- Botones de Filtro -->
+                <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl overflow-x-auto no-scrollbar">
+                    <button onclick="setFilter('all')" id="filter-all" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-navy-900 text-white shadow-sm transition cursor-pointer whitespace-nowrap">
+                        Todos (100)
+                    </button>
+                    <button onclick="setFilter('available')" id="filter-available" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-navy-900 transition cursor-pointer whitespace-nowrap">
+                        Disponibles (<span id="filter-count-avail">32</span>)
+                    </button>
+                    <button onclick="setFilter('sold')" id="filter-sold" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-navy-900 transition cursor-pointer whitespace-nowrap">
+                        Vendidos / Apartados (<span id="filter-count-sold">68</span>)
+                    </button>
+                </div>
+
+                <!-- Leyenda Visual -->
+                <div class="flex items-center gap-3 text-[11px] font-semibold text-slate-600">
+                    <span class="flex items-center gap-1">
+                        <span class="w-3.5 h-3.5 rounded bg-white border-2 border-navy-800 inline-block"></span> Libre
+                    </span>
+                    <span class="flex items-center gap-1">
+                        <span class="w-3.5 h-3.5 rounded bg-gold-400 border-2 border-navy-950 inline-block"></span> Elegido
+                    </span>
+                    <span class="flex items-center gap-1">
+                        <span class="w-3.5 h-3.5 rounded bg-amber-100 border border-amber-400 inline-block"></span> Apartado
+                    </span>
+                    <span class="flex items-center gap-1">
+                        <span class="w-3.5 h-3.5 rounded bg-slate-100 border border-slate-300 inline-flex items-center justify-center text-[9px]">🙏</span> Vendido
+                    </span>
+                </div>
+            </div>
+
+            <!-- CUADRÍCULA DE 100 NÚMEROS -->
+            <div id="numbers-grid" class="ticket-grid mt-4">
+                <!-- Generado dinámicamente por JS -->
+            </div>
+        </section>
+
+        <!-- PIE DE PÁGINA SOLIDARIO -->
+        <footer class="text-center text-xs text-slate-500 py-4 space-y-1 hide-on-snapshot">
+            <p class="font-semibold text-navy-900">Gracias por su apoyo en este momento. ¡Cada aporte cuenta! ❤️</p>
+            <p>Sorteo Solidario a beneficio de Josman Lugo • Lotería del Táchira Triple A (12 de Diciembre, 10:10 PM)</p>
+        </footer>
+    </main>
+
+    <!-- BARRA FLOTANTE INFERIOR DE SELECCIÓN (VISTA PÚBLICA) -->
+    <div id="floating-checkout-bar" class="fixed bottom-0 left-0 right-0 z-30 transform translate-y-full transition-transform duration-300 hide-on-snapshot">
+        <div class="max-w-4xl mx-auto px-4 pb-4">
+            <div class="bg-navy-950 text-white rounded-2xl p-3.5 sm:p-4 shadow-2xl border-2 border-gold-400 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <div class="flex items-center justify-between w-full sm:w-auto gap-4">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="bg-gold-400 text-navy-950 font-display font-black text-xs px-2 py-0.5 rounded-md">
+                                <span id="selected-count">0</span> boleto(s)
+                            </span>
+                            <button onclick="clearSelection()" class="text-xs text-slate-400 hover:text-white underline cursor-pointer">
+                                Limpiar
+                            </button>
+                        </div>
+                        <p id="selected-numbers-preview" class="text-xs sm:text-sm font-mono font-bold text-gold-400 mt-1 truncate max-w-[210px] sm:max-w-xs">
+                            --
+                        </p>
+                    </div>
+
+                    <div class="text-right sm:text-left sm:border-l sm:border-navy-800 sm:pl-4">
+                        <span class="text-[11px] text-slate-400 block">Total</span>
+                        <span id="selected-total-usd" class="font-display font-black text-2xl text-white">$0</span>
+                    </div>
+                </div>
+
+                <button onclick="openCheckoutModal()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-navy-950 font-display font-extrabold text-sm shadow-lg active:scale-95 transition cursor-pointer">
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                    Apartar por WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODALES INTERACTIVOS -->
+    <!-- ===================================================================== -->
+
+    <!-- 1. MODAL DE COMPRA / APARTADO POR WHATSAPP -->
+    <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/75 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+            <div class="bg-navy-900 px-5 py-4 flex items-center justify-between text-white">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="ticket" class="w-5 h-5 text-gold-400"></i>
+                    <h3 class="font-display font-bold text-lg">Apartar Boletos</h3>
+                </div>
+                <button onclick="closeModal('checkout-modal')" class="p-1 rounded-lg hover:bg-white/10 text-slate-300 cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form id="checkout-form" onsubmit="submitWhatsAppOrder(event)" class="p-5 space-y-4">
+                <!-- Resumen de boletos -->
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+                    <div class="flex justify-between items-center text-xs text-slate-500 font-semibold mb-1">
+                        <span>Números seleccionados:</span>
+                        <span>Valor c/u: $20</span>
+                    </div>
+                    <div id="modal-selected-badges" class="flex flex-wrap gap-1.5 my-2"></div>
+                    <div class="border-t border-slate-200 pt-2 mt-2 flex justify-between items-center">
+                        <span class="text-sm font-bold text-navy-900">Monto total:</span>
+                        <span id="modal-total-amount" class="font-display font-black text-xl text-crimson-600">$0</span>
+                    </div>
+                </div>
+
+                <!-- Datos del comprador -->
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Tu Nombre y Apellido *</label>
+                    <input type="text" id="buyer-name" required placeholder="Ej. Carlos Pérez" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-navy-800 focus:ring-2 focus:ring-navy-800/20 outline-none text-sm">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Tu Teléfono / WhatsApp *</label>
+                    <input type="tel" id="buyer-phone" required placeholder="Ej. 04141234567" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-navy-800 focus:ring-2 focus:ring-navy-800/20 outline-none text-sm">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Vendedor / Encargado (Opcional)</label>
+                    <input type="text" id="buyer-seller-hint" placeholder="Ej. Rosmary, Leidy o nombre del amigo" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-navy-800 focus:ring-2 focus:ring-navy-800/20 outline-none text-sm">
+                </div>
+
+                <div class="bg-blue-50 border border-blue-200 rounded-xl p-3 text-xs text-navy-900 flex gap-2.5">
+                    <i data-lucide="info" class="w-4 h-4 text-blue-600 shrink-0 mt-0.5"></i>
+                    <p>Al continuar, tus números quedarán <strong>Apartados</strong> y se abrirá WhatsApp (<strong>0412-5677276</strong>) para confirmar tu participación.</p>
+                </div>
+                </div>
+
+                <button onclick="openCheckoutModal()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-navy-950 font-display font-extrabold text-sm shadow-lg active:scale-95 transition cursor-pointer">
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                    Apartar / Coordinar Efectivo
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODALES INTERACTIVOS -->
+    <!-- ===================================================================== -->
+
+    <!-- 1. MODAL DE COMPRA / APARTADO POR WHATSAPP (PAGO EN EFECTIVO) -->
+    <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/75 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+            <div class="bg-navy-900 px-5 py-4 flex items-center justify-between text-white">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="ticket" class="w-5 h-5 text-gold-400"></i>
+                    <h3 class="font-display font-bold text-lg">Apartar Boletos (Efectivo)</h3>
+                </div>
+                <button onclick="closeModal('checkout-modal')" class="p-1 rounded-lg hover:bg-white/10 text-slate-300 cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form id="checkout-form" onsubmit="submitWhatsAppOrder(event)" class="p-5 space-y-4">
+                <!-- Resumen de boletos -->
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+                    <div class="flex justify-between items-center text-xs text-slate-500 font-semibold mb-1">
+                        <span>Números seleccionados:</span>
+                        <span>Valor c/u: $20</span>
+                    </div>
+                    <div id="modal-selected-badges" class="flex flex-wrap gap-1.5 my-2"></div>
+                    <div class="border-t border-slate-200 pt-2 mt-2 flex justify-between items-center">
+                        <span class="text-sm font-bold text-navy-900">Total a pagar en efectivo:</span>
+                        <span id="modal-total-amount" class="font-display font-black text-xl text-crimson-600">$0</span>
+                    </div>
+                </div>
+
+                <!-- Datos del comprador -->
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Tu Nombre y Apellido *</label>
+                    <input type="text" id="buyer-name" required placeholder="Ej. Carlos Pérez" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-navy-800 focus:ring-2 focus:ring-navy-800/20 outline-none text-sm">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Tu Teléfono / WhatsApp *</label>
+                    <input type="tel" id="buyer-phone" required placeholder="Ej. 04141234567" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-navy-800 focus:ring-2 focus:ring-navy-800/20 outline-none text-sm">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">¿Con quién entregas el efectivo? (Opcional)</label>
+                    <input type="text" id="buyer-seller-hint" placeholder="Ej. Rosmary, Leidy o nombre del amigo" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-navy-800 focus:ring-2 focus:ring-navy-800/20 outline-none text-sm">
+                </div>
+
+                <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-xs text-emerald-900 flex gap-2.5">
+                    <i data-lucide="banknote" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                    <p>Al continuar, tus números quedarán <strong>Apartados</strong> y se abrirá WhatsApp (<strong>0412-5677276</strong>) para coordinar la entrega del pago en <strong>efectivo</strong>.</p>
+                </div>
+
+                <div class="flex gap-2.5 pt-2">
+                    <button type="button" onclick="closeModal('checkout-modal')" class="flex-1 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-bold text-sm hover:bg-slate-50 cursor-pointer">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="flex-2 flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-display font-bold text-sm shadow-md cursor-pointer">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        Enviar por WhatsApp
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 2. MODAL DE INICIO DE SESIÓN ADMIN (PIN) -->
+    <div id="admin-pin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/75 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="bg-navy-900 px-5 py-4 flex items-center justify-between text-white">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="shield" class="w-5 h-5 text-gold-400"></i>
+                    <h3 class="font-display font-bold text-base">Acceso Administrador</h3>
+                </div>
+    <!-- 3. MODAL DE EDICIÓN DE NÚMERO (MODO ADMIN CON ENCARGADO DE VENTA) -->
+    <div id="admin-edit-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/75 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden max-h-[92vh] flex flex-col">
+            <div class="bg-navy-900 px-5 py-4 flex items-center justify-between text-white shrink-0">
+                <div class="flex items-center gap-2.5">
+                    <span id="edit-modal-number-badge" class="bg-gold-400 text-navy-950 font-display font-black text-lg px-3 py-0.5 rounded-lg">00</span>
+                    <h3 class="font-display font-bold text-base">Gestionar Boleto</h3>
+                </div>
+                <button onclick="closeModal('admin-edit-modal')" class="p-1 rounded-lg hover:bg-white/10 text-slate-300 cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form onsubmit="saveTicketAdmin(event)" class="p-5 space-y-3.5 overflow-y-auto">
+                <input type="hidden" id="edit-ticket-num">
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-2">Estado del Boleto</label>
+                    <div class="grid grid-cols-3 gap-2">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="ticket-status" value="available" class="peer hidden">
+                            <div class="text-center py-2.5 px-2 rounded-xl border-2 border-slate-200 peer-checked:border-emerald-600 peer-checked:bg-emerald-50 peer-checked:text-emerald-800 font-bold text-xs transition">
+                                ✅ Disponible
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="ticket-status" value="reserved" class="peer hidden">
+                            <div class="text-center py-2.5 px-2 rounded-xl border-2 border-slate-200 peer-checked:border-amber-500 peer-checked:bg-amber-50 peer-checked:text-amber-800 font-bold text-xs transition">
+                                ⏳ Apartado
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="ticket-status" value="sold" class="peer hidden">
+                            <div class="text-center py-2.5 px-2 rounded-xl border-2 border-slate-200 peer-checked:border-navy-900 peer-checked:bg-navy-900 peer-checked:text-white font-bold text-xs transition">
+                                🙏 Vendido
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- ENCARGADO DE VENTA / VENDEDOR -->
+                <div class="bg-amber-50/80 border border-amber-200 rounded-xl p-3">
+                    <label class="block text-xs font-extrabold text-navy-900 uppercase mb-1">
+                        🤝 Encargado de Venta / Vendedor *
+                    </label>
+                    <input type="text" id="edit-seller-name" list="sellers-datalist" placeholder="Ej. Rosmary, Leidy, o nombre del amigo" class="w-full px-3.5 py-2 rounded-xl border border-amber-300 bg-white focus:border-navy-800 outline-none text-sm font-medium">
+                    <datalist id="sellers-datalist">
+                        <option value="Rosmary Contreras"></option>
+                        <option value="Leidy Contreras"></option>
+                    </datalist>
+                    <!-- Botones rápidos de vendedores recientes -->
+                    <div id="quick-sellers-chips" class="flex flex-wrap gap-1.5 mt-2"></div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Nombre del Comprador</label>
+                    <input type="text" id="edit-buyer-name" placeholder="Ej. María González" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-navy-800 outline-none text-sm">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Teléfono del Comprador</label>
+                    <input type="tel" id="edit-buyer-phone" placeholder="Ej. 04121234567" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-navy-800 outline-none text-sm">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Nota (Pago en Efectivo)</label>
+                    <input type="text" id="edit-buyer-note" placeholder="Ej. Entregó $20 en efectivo" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-navy-800 outline-none text-sm">
+                </div>
+
+                <!-- Botón destacado para guardar y generar boleto digital -->
+                <div class="pt-1">
+                    <button type="button" onclick="saveAndGenerateTicket()" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-gold-400 hover:from-amber-600 hover:to-gold-500 text-navy-950 font-display font-extrabold text-xs sm:text-sm shadow-md border border-amber-300 flex items-center justify-center gap-2 transition cursor-pointer">
+                        <span>🎟️ Guardar y Generar Boleto Digital</span>
+                    </button>
+                </div>
+
+                <div class="flex gap-2.5 pt-1">
+                    <button type="button" onclick="closeModal('admin-edit-modal')" class="flex-1 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-bold text-sm hover:bg-slate-50 cursor-pointer">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="flex-1 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 font-display font-bold text-sm shadow-md cursor-pointer">
+                        Guardar Cambios
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 4. MODAL LISTA DE COMPRADORES Y ENCARGADOS (MODO ADMIN) -->
+    <div id="buyers-list-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/75 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[88vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="bg-navy-900 px-5 py-4 flex items-center justify-between text-white shrink-0">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="users" class="w-5 h-5 text-gold-400"></i>
+                    <h3 class="font-display font-bold text-base sm:text-lg">Control de Boletos por Vendedor y Comprador</h3>
+                </div>
+                <button onclick="closeModal('buyers-list-modal')" class="p-1 rounded-lg hover:bg-white/10 text-slate-300 cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Buscador y Filtro por Vendedor/Encargado -->
+            <div class="p-4 bg-slate-50 border-b border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-2.5 shrink-0">
+                <input type="text" id="search-buyers-input" onkeyup="renderBuyersTable()" placeholder="Buscar N°, comprador o teléfono..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-navy-800 bg-white">
+
+                <select id="filter-seller-select" onchange="renderBuyersTable()" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-semibold text-navy-900 outline-none focus:border-navy-800 bg-white">
+                    <option value="ALL">Todos los Vendedores / Encargados</option>
+                </select>
+            </div>
+
+            <!-- Mini Resumen del Vendedor Filtrado -->
+            <div id="filtered-seller-banner" class="hidden px-4 py-2.5 bg-amber-50 border-b border-amber-200 flex flex-wrap items-center justify-between gap-2 text-xs shrink-0">
+                <span id="filtered-seller-title" class="font-bold text-navy-900">Vendedor: --</span>
+                <span id="filtered-seller-cash" class="font-display font-extrabold text-emerald-700">Efectivo recaudado: $0</span>
+            </div>
+
+            <div class="overflow-y-auto p-4 flex-1">
+                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                    <thead>
+                        <tr class="border-b-2 border-slate-200 text-slate-500 uppercase text-[11px]">
+                            <th class="py-2 px-2">N°</th>
+                            <th class="py-2 px-2">Estado</th>
+                            <th class="py-2 px-2">Vendedor / Encargado</th>
+                            <th class="py-2 px-2">Comprador</th>
+                            <th class="py-2 px-2">Teléfono</th>
+                            <th class="py-2 px-2 text-right">Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody id="buyers-table-body" class="divide-y divide-slate-100">
+                        <!-- Llenado dinámico -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="p-4 bg-slate-50 border-t border-slate-200 flex justify-between items-center shrink-0">
+                <span id="buyers-modal-summary" class="text-xs font-bold text-slate-600">Total: 68 boletos</span>
+                <button onclick="closeModal('buyers-list-modal')" class="px-4 py-2 rounded-xl bg-navy-900 text-white text-xs font-bold cursor-pointer">
+                    Cerrar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE VISTA PREVIA Y DESCARGA DE BOLETO DIGITAL OFICIAL -->
+    <div id="digital-ticket-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/85 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full max-h-[92vh] flex flex-col shadow-2xl border-2 border-gold-400 overflow-hidden">
+            <div class="bg-navy-900 px-5 py-3.5 flex items-center justify-between text-white shrink-0">
+                <div class="flex items-center gap-2">
+                    <span class="text-lg">🎟️</span>
+                    <h3 class="font-display font-bold text-base">Boleto Digital Oficial</h3>
+                </div>
+                <button onclick="closeModal('digital-ticket-modal')" class="p-1 rounded-lg hover:bg-white/10 text-slate-300 cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="p-4 overflow-y-auto flex-1 bg-slate-100 flex flex-col items-center justify-center space-y-3">
+                <!-- Opción si el comprador tiene múltiples números -->
+                <div id="multi-ticket-toggle-bar" class="hidden w-full bg-white border border-slate-200 rounded-xl p-2.5 flex items-center justify-between gap-2 text-xs">
+                    <span class="font-bold text-navy-900" id="multi-ticket-label">Este comprador tiene más números:</span>
+                    <button type="button" id="btn-toggle-multi-ticket" onclick="toggleMultiTicketMode()" class="px-2.5 py-1 rounded-lg bg-navy-900 text-gold-400 font-bold cursor-pointer">
+                        Ver Comprobante Múltiple
+                    </button>
+                </div>
+
+                <!-- Vista previa de la imagen PNG generada -->
+                <div class="w-full max-w-[310px] rounded-2xl overflow-hidden shadow-xl border border-slate-300 bg-navy-950">
+                    <img id="digital-ticket-preview-img" src="" alt="Boleto Digital Sorteo Solidario" class="w-full h-auto block">
+                </div>
+
+                <!-- Canvas oculto de alta resolución (600x920) -->
+                <canvas id="digital-ticket-canvas" width="600" height="920" class="hidden"></canvas>
+            </div>
+
+            <div class="p-4 bg-white border-t border-slate-200 space-y-2 shrink-0">
+                <button type="button" onclick="shareDigitalTicketWhatsApp()" class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-display font-extrabold text-sm shadow-md flex items-center justify-center gap-2 transition cursor-pointer">
+                    <i data-lucide="share-2" class="w-4 h-4"></i>
+                    <span>📲 Compartir / Enviar por WhatsApp</span>
+                </button>
+                <div class="flex gap-2">
+                    <button type="button" onclick="downloadDigitalTicketPNG()" class="flex-1 py-2.5 px-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 font-display font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition cursor-pointer">
+                        <i data-lucide="download" class="w-4 h-4"></i>
+                        <span>📥 Descargar PNG</span>
+                    </button>
+                    <button type="button" onclick="closeModal('digital-ticket-modal')" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-bold text-xs sm:text-sm hover:bg-slate-50 cursor-pointer">
+                        Cerrar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. MODAL CAMBIAR PIN -->
+    <div id="change-pin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/75 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="bg-navy-900 px-5 py-4 flex items-center justify-between text-white">
+                <h3 class="font-display font-bold text-base">Cambiar PIN Admin</h3>
+                <button onclick="closeModal('change-pin-modal')" class="p-1 rounded-lg hover:bg-white/10 text-slate-300 cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form onsubmit="saveNewPin(event)" class="p-5 space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Nuevo PIN (4 a 8 dígitos)</label>
+                    <input type="text" id="new-pin-input" inputmode="numeric" pattern="[0-9]{4,8}" required placeholder="Ej. 2026" class="w-full text-center font-mono text-lg font-bold px-4 py-2.5 rounded-xl border border-slate-300 outline-none focus:border-navy-800">
+                </div>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-navy-900 text-gold-400 font-display font-bold text-sm cursor-pointer">
+                    Actualizar PIN
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 6. MODAL CONFIRMAR REINICIO -->
+    <div id="reset-confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/75 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="bg-crimson-600 px-5 py-4 flex items-center justify-between text-white">
+                <h3 class="font-display font-bold text-base">¿Restaurar Tablero Inicial?</h3>
+                <button onclick="closeModal('reset-confirm-modal')" class="p-1 rounded-lg hover:bg-white/10 text-white cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="p-5 space-y-4">
+                <p class="text-xs sm:text-sm text-slate-600">
+                    Esto devolverá los 100 números al estado exacto del flyer original (32 disponibles y 68 vendidos), borrando los nombres registrados localmente.
+                </p>
+                <div class="flex gap-2">
+                    <button onclick="closeModal('reset-confirm-modal')" class="flex-1 py-2.5 rounded-xl border border-slate-300 font-bold text-xs text-slate-700 cursor-pointer">
+                        Cancelar
+                    </button>
+                    <button onclick="executeResetBoard()" class="flex-1 py-2.5 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white font-bold text-xs cursor-pointer">
+                        Sí, Restaurar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- LÓGICA JAVASCRIPT DE LA APLICACIÓN -->
+    <!-- ===================================================================== -->
+    <script>
+        // --- CONSTANTES Y CONFIGURACIÓN DEL SORTEO ---
+        const STORAGE_KEY = 'sorteo_josman_lugo_v1';
+        const PIN_STORAGE_KEY = 'sorteo_josman_lugo_pin_v1';
+        const TICKET_PRICE = 20;
+        const ORGANIZER_WHATSAPP = '584125677276'; // 04125677276 en formato internacional Venezuela
+
+        // Los 32 números exactos disponibles según el flyer
+        const INITIAL_AVAILABLE_NUMBERS = [
+            '02', '09',
+            '10', '11',
+            '32', '34', '36',
+            '41', '46',
+            '50', '53', '54', '57', '58',
+            '62', '66',
+            '70', '76', '78', '79',
+            '83', '84', '85', '88', '89',
+            '91', '92', '93', '94', '95', '96', '99'
+        ];
+
+        // --- ESTADO GLOBAL ---
+        let tickets = {}; // { '00': { number: '00', status: 'sold'|'available'|'reserved', seller: '', buyerName: '', buyerPhone: '', note: '' } }
+        let selectedNumbers = new Set();
+        let currentFilter = 'all';
+        let isAdminMode = false;
+        let adminPin = localStorage.getItem(PIN_STORAGE_KEY) || '1234';
+
+        // --- INICIALIZACIÓN ---
+        document.addEventListener('DOMContentLoaded', () => {
+            loadTicketsFromStorage();
+            renderGrid();
+            updateStats();
+            lucide.createIcons();
+        });
+
+        // Genera el estado inicial basado en el flyer
+        function createInitialTickets() {
+            const data = {};
+            const availSet = new Set(INITIAL_AVAILABLE_NUMBERS);
+            for (let i = 0; i < 100; i++) {
+                const numStr = i.toString().padStart(2, '0');
+                const isAvail = availSet.has(numStr);
+                data[numStr] = {
+                    number: numStr,
+                    status: isAvail ? 'available' : 'sold',
+                    seller: isAvail ? '' : 'Responsables (Flyer)',
+                    buyerName: isAvail ? '' : 'Vendido (Flyer)',
+                    buyerPhone: '',
+                    note: isAvail ? '' : 'Pago en efectivo'
+                };
+            }
+            return data;
+        }
+
+        function loadTicketsFromStorage() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (parsed && Object.keys(parsed).length === 100) {
+                        // Asegurar compatibilidad con campo seller
+                        Object.keys(parsed).forEach(k => {
+                            if (typeof parsed[k].seller === 'undefined') {
+                                parsed[k].seller = parsed[k].status === 'available' ? '' : 'Responsables (Flyer)';
+                            }
+                        });
+                        tickets = parsed;
+                        return;
+                    }
+                }
+            } catch (e) {
+                console.error('Error leyendo localStorage:', e);
+            }
+            tickets = createInitialTickets();
+            saveTicketsToStorage();
+        }
+
+        function saveTicketsToStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(tickets));
+            } catch (e) {
+                console.error('Error guardando en localStorage:', e);
+            }
+        }
+
+        // --- RENDERIZADO DE LA CUADRÍCULA ---
+        function renderGrid() {
+            const grid = document.getElementById('numbers-grid');
+            grid.innerHTML = '';
+
+            for (let i = 0; i < 100; i++) {
+                const numStr = i.toString().padStart(2, '0');
+                const ticket = tickets[numStr];
+                const isSelected = selectedNumbers.has(numStr);
+
+                // Aplicar filtro visual
+                let isDimmed = false;
+                if (currentFilter === 'available' && ticket.status !== 'available') {
+                    isDimmed = true;
+                } else if (currentFilter === 'sold' && ticket.status === 'available') {
+                    isDimmed = true;
+                }
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.onclick = () => handleTicketClick(numStr);
+
+                // Clases base
+                let classes = 'ticket-btn rounded-xl flex flex-col items-center justify-center font-display font-extrabold text-sm sm:text-base relative select-none border-2 ';
+
+                if (isDimmed) {
+                    classes += 'opacity-20 scale-95 ';
+                }
+
+                if (ticket.status === 'available') {
+                    if (isSelected && !isAdminMode) {
+                        classes += 'bg-gold-400 border-navy-950 text-navy-950 shadow-md ring-2 ring-gold-400/50 scale-105 z-10 cursor-pointer';
+                    } else {
+                        classes += 'bg-white hover:bg-blue-50 border-navy-800/80 text-navy-950 shadow-sm cursor-pointer';
+                    }
+                    btn.innerHTML = `<span>${numStr}</span>`;
+                } else if (ticket.status === 'reserved') {
+                    classes += 'bg-amber-100 border-amber-400 text-amber-900 ' + (isAdminMode ? 'cursor-pointer hover:bg-amber-200' : 'cursor-not-allowed');
+                    btn.innerHTML = `
+                        <span class="text-[11px] sm:text-xs leading-none opacity-80">${numStr}</span>
+                        <span class="text-xs sm:text-sm leading-none mt-0.5" title="Apartado">⏳</span>
+                    `;
+                } else {
+                    // Vendido ('sold')
+                    classes += 'bg-slate-100 border-slate-200 text-slate-400 ' + (isAdminMode ? 'cursor-pointer hover:bg-slate-200' : 'cursor-not-allowed');
+                    btn.innerHTML = `
+                        <span class="text-base sm:text-xl leading-none" title="Vendido (${numStr})">🙏</span>
+                        <span class="text-[9px] font-mono font-bold text-slate-400 leading-none mt-0.5">${numStr}</span>
+                    `;
+                }
+
+                // Indicador visual sutil en Modo Admin si tiene comprador asignado
+                if (isAdminMode && ticket.status !== 'available' && ticket.buyerName && ticket.buyerName !== 'Vendido (Flyer)') {
+                    btn.innerHTML += `<span class="absolute top-0.5 right-0.5 w-2 h-2 rounded-full bg-blue-600"></span>`;
+                }
+
+                btn.className = classes;
+                grid.appendChild(btn);
+            }
+        }
+
+        // --- MANEJO DE CLICS EN LOS NÚMEROS ---
+        function handleTicketClick(numStr) {
+            const ticket = tickets[numStr];
+
+            if (isAdminMode) {
+                openAdminEditModal(numStr);
+                return;
+            }
+
+            // Vista Pública
+            if (ticket.status !== 'available') {
+                const statusLabel = ticket.status === 'reserved' ? 'apartado (pendiente por confirmar)' : 'vendido';
+                showToast(`El número ${numStr} ya está ${statusLabel}.`, 'info');
+                return;
+            }
+
+            if (selectedNumbers.has(numStr)) {
+                selectedNumbers.delete(numStr);
+            } else {
+                selectedNumbers.add(numStr);
+            }
+
+            renderGrid();
+            updateFloatingCheckoutBar();
+        }
+
+        // --- BARRA FLOTANTE DE SELECCIÓN ---
+        function updateFloatingCheckoutBar() {
+            const bar = document.getElementById('floating-checkout-bar');
+            const count = selectedNumbers.size;
+
+            if (count === 0 || isAdminMode) {
+                bar.classList.add('translate-y-full');
+                return;
+            }
+
+            const sortedNums = Array.from(selectedNumbers).sort();
+            document.getElementById('selected-count').textContent = count;
+            document.getElementById('selected-numbers-preview').textContent = sortedNums.join(', ');
+            document.getElementById('selected-total-usd').textContent = `$${count * TICKET_PRICE}`;
+
+            bar.classList.remove('translate-y-full');
+        }
+
+        function clearSelection() {
+            selectedNumbers.clear();
+            renderGrid();
+            updateFloatingCheckoutBar();
+        }
+
+        // --- FILTROS Y ESTADÍSTICAS ---
+        function setFilter(filter) {
+            currentFilter = filter;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('bg-navy-900', 'text-white', 'shadow-sm');
+                btn.classList.add('text-slate-600');
+            });
+            const activeBtn = document.getElementById(`filter-${filter}`);
+            activeBtn.classList.remove('text-slate-600');
+            activeBtn.classList.add('bg-navy-900', 'text-white', 'shadow-sm');
+            renderGrid();
+        }
+
+        function updateStats() {
+            let available = 0;
+            let sold = 0;
+            let reserved = 0;
+
+            Object.values(tickets).forEach(t => {
+                if (t.status === 'available') available++;
+                else if (t.status === 'reserved') reserved++;
+                else sold++;
+            });
+
+            const totalOccupied = sold + reserved;
+            const percent = Math.round((totalOccupied / 100) * 100);
+
+            // Contadores públicos
+            document.getElementById('count-available').textContent = available;
+            document.getElementById('count-sold').textContent = totalOccupied;
+            document.getElementById('filter-count-avail').textContent = available;
+            document.getElementById('filter-count-sold').textContent = totalOccupied;
+            document.getElementById('progress-percent').textContent = `${percent}% completado`;
+            document.getElementById('progress-bar').style.width = `${percent}%`;
+
+            // Contadores Admin
+            document.getElementById('admin-stat-available').textContent = available;
+            document.getElementById('admin-stat-sold').textContent = sold;
+            document.getElementById('admin-stat-reserved').textContent = reserved;
+            document.getElementById('admin-stat-revenue').textContent = `$${(sold * TICKET_PRICE).toLocaleString()}`;
+
+            // Actualizar resumen por vendedor/encargado
+            renderSellersSummary();
+        }
+
+        // Calcula y dibuja el resumen de boletos y efectivo por cada vendedor/encargado
+        function renderSellersSummary() {
+            const container = document.getElementById('sellers-summary-grid');
+            if (!container) return;
+
+            const statsBySeller = {};
+            Object.values(tickets).forEach(t => {
+                if (t.status === 'available') return;
+                const sellerName = (t.seller && t.seller.trim()) ? t.seller.trim() : 'Sin asignar';
+                if (!statsBySeller[sellerName]) {
+                    statsBySeller[sellerName] = { sold: 0, reserved: 0 };
+                }
+                if (t.status === 'sold') statsBySeller[sellerName].sold++;
+                if (t.status === 'reserved') statsBySeller[sellerName].reserved++;
+            });
+
+            const entries = Object.entries(statsBySeller).sort((a, b) => b[1].sold - a[1].sold);
+            if (entries.length === 0) {
+                container.innerHTML = `<p class="text-xs text-slate-400 col-span-full">Aún no hay ventas registradas.</p>`;
+                return;
+            }
+
+            container.innerHTML = entries.map(([seller, counts]) => {
+                const cashTotal = counts.sold * TICKET_PRICE;
+                return `
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <p class="font-bold text-xs text-navy-900 truncate" title="${seller}">${seller}</p>
+                            <p class="text-[11px] text-slate-500 mt-0.5">
+                                <span class="text-emerald-700 font-semibold">${counts.sold} vend.</span>
+                                ${counts.reserved > 0 ? `• <span class="text-amber-600 font-semibold">${counts.reserved} apart.</span>` : ''}
+                            </p>
+                        </div>
+                        <div class="text-right shrink-0">
+                            <span class="block text-[10px] uppercase text-slate-400 font-bold">Efectivo</span>
+                            <span class="font-display font-extrabold text-sm text-emerald-700">$${cashTotal.toLocaleString()}</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // --- FLUJO DE COMPRA / WHATSAPP ---
+        function openCheckoutModal() {
+            if (selectedNumbers.size === 0) return;
+
+            const sortedNums = Array.from(selectedNumbers).sort();
+            const badgesContainer = document.getElementById('modal-selected-badges');
+            badgesContainer.innerHTML = sortedNums.map(n => `
+                <span class="bg-navy-900 text-gold-400 font-display font-bold text-xs px-2.5 py-1 rounded-lg">${n}</span>
+            `).join('');
+
+            document.getElementById('modal-total-amount').textContent = `$${sortedNums.length * TICKET_PRICE}`;
+            openModal('checkout-modal');
+        }
+
+        function submitWhatsAppOrder(event) {
+            event.preventDefault();
+            const name = document.getElementById('buyer-name').value.trim();
+            const phone = document.getElementById('buyer-phone').value.trim();
+            const sellerHint = document.getElementById('buyer-seller-hint').value.trim();
+            const sortedNums = Array.from(selectedNumbers).sort();
+            const total = sortedNums.length * TICKET_PRICE;
+
+            if (!name || !phone || sortedNums.length === 0) return;
+
+            // Marcar localmente como apartados ('reserved')
+            sortedNums.forEach(num => {
+                tickets[num] = {
+                    ...tickets[num],
+                    status: 'reserved',
+                    seller: sellerHint || 'Por asignar (Web)',
+                    buyerName: name,
+                    buyerPhone: phone,
+                    note: 'Apartado vía web'
+                };
+            });
+
+            saveTicketsToStorage();
+            selectedNumbers.clear();
+            renderGrid();
+            updateStats();
+            updateFloatingCheckoutBar();
+            closeModal('checkout-modal');
+
+            // Construir mensaje prellenado para WhatsApp
+            let message = `¡Hola! Quiero apoyar el *Sorteo Solidario a beneficio de Josman Lugo* 🙏❤️\n\n`;
+            message += `👤 *Nombre:* ${name}\n`;
+            message += `📱 *Teléfono:* ${phone}\n`;
+            message += `🎟️ *Números elegidos (${sortedNums.length}):* ${sortedNums.join(', ')}\n`;
+            message += `💰 *Monto total:* $${total}\n`;
+            if (sellerHint) {
+                message += `🤝 *Vendedor / Encargado:* ${sellerHint}\n`;
+            }
+            message += `\n¡Muchas bendiciones para Josman!`;
+
+            const waUrl = `https://wa.me/${ORGANIZER_WHATSAPP}?text=${encodeURIComponent(message)}`;
+            window.open(waUrl, '_blank');
+            showToast('¡Números apartados! Abriendo WhatsApp...', 'success');
+        }
+
+        // --- MODO ADMINISTRADOR ---
+        function handleAdminButtonClick() {
+            if (isAdminMode) {
+                // Salir de modo admin
+                isAdminMode = false;
+                updateAdminUI();
+                showToast('Has salido del Modo Administrador.', 'info');
+            } else {
+                // Pedir PIN
+                document.getElementById('hint-pin-display').textContent = adminPin;
+                document.getElementById('admin-pin-input').value = '';
+                document.getElementById('pin-error-msg').classList.add('hidden');
+                openModal('admin-pin-modal');
+                setTimeout(() => document.getElementById('admin-pin-input').focus(), 100);
+            }
+        }
+
+        function verifyAdminPin(event) {
+            event.preventDefault();
+            const entered = document.getElementById('admin-pin-input').value.trim();
+            if (entered === adminPin) {
+                isAdminMode = true;
+                selectedNumbers.clear();
+                closeModal('admin-pin-modal');
+                updateAdminUI();
+                showToast('Modo Administrador activado', 'success');
+            } else {
+                document.getElementById('pin-error-msg').classList.remove('hidden');
+            }
+        }
+
+        function updateAdminUI() {
+            const panel = document.getElementById('admin-panel');
+            const badge = document.getElementById('admin-badge');
+            const btnText = document.getElementById('admin-btn-text');
+            const lockIcon = document.getElementById('admin-lock-icon');
+            const subtitle = document.getElementById('board-subtitle');
+
+            if (isAdminMode) {
+                panel.classList.remove('hidden');
+                badge.classList.remove('hidden');
+                badge.classList.add('inline-flex');
+                btnText.textContent = 'Salir Admin';
+                lockIcon.setAttribute('data-lucide', 'unlock');
+                subtitle.textContent = 'MODO ADMIN: Toca cualquier número para cambiar su estado o comprador';
+            } else {
+                panel.classList.add('hidden');
+                badge.classList.add('hidden');
+                badge.classList.remove('inline-flex');
+                btnText.textContent = 'Modo Admin';
+                lockIcon.setAttribute('data-lucide', 'lock');
+                subtitle.textContent = 'Selecciona los números disponibles que deseas apartar';
+            }
+
+            lucide.createIcons();
+            renderGrid();
+            updateFloatingCheckoutBar();
+        }
+
+        // Edición individual de boleto en Admin
+        function openAdminEditModal(numStr) {
+            const ticket = tickets[numStr];
+            document.getElementById('edit-ticket-num').value = numStr;
+            document.getElementById('edit-modal-number-badge').textContent = numStr;
+            document.getElementById('edit-seller-name').value = ticket.seller || '';
+            document.getElementById('edit-buyer-name').value = ticket.buyerName === 'Vendido (Flyer)' ? '' : (ticket.buyerName || '');
+            document.getElementById('edit-buyer-phone').value = ticket.buyerPhone || '';
+            document.getElementById('edit-buyer-note').value = ticket.note || '';
+
+            // Poblar sugerencias rápidas de vendedores ya registrados
+            populateSellerSuggestions();
+
+            const radios = document.querySelectorAll('input[name="ticket-status"]');
+            radios.forEach(r => {
+                r.checked = (r.value === ticket.status);
+            });
+
+            openModal('admin-edit-modal');
+        }
+
+        function getUniqueSellers() {
+            const defaults = ['Rosmary Contreras', 'Leidy Contreras'];
+            const set = new Set(defaults);
+            Object.values(tickets).forEach(t => {
+                if (t.seller && t.seller.trim() && t.seller !== 'Responsables (Flyer)' && t.seller !== 'Por asignar (Web)') {
+                    set.add(t.seller.trim());
+                }
+            });
+            return Array.from(set);
+        }
+
+        function populateSellerSuggestions() {
+            const sellers = getUniqueSellers();
+            const datalist = document.getElementById('sellers-datalist');
+            const chipsContainer = document.getElementById('quick-sellers-chips');
+
+            datalist.innerHTML = sellers.map(s => `<option value="${s}"></option>`).join('');
+            chipsContainer.innerHTML = sellers.map(s => `
+                <button type="button" onclick="document.getElementById('edit-seller-name').value='${s.replace(/'/g, "\\'")}'" class="px-2 py-0.5 rounded-md bg-white hover:bg-amber-200 border border-amber-300 text-[11px] font-semibold text-navy-900 transition cursor-pointer">
+                    + ${s}
+                </button>
+            `).join('');
+        }
+
+        function saveTicketAdmin(event) {
+            event.preventDefault();
+            const numStr = document.getElementById('edit-ticket-num').value;
+            const status = document.querySelector('input[name="ticket-status"]:checked').value;
+            const sellerName = document.getElementById('edit-seller-name').value.trim();
+            const buyerName = document.getElementById('edit-buyer-name').value.trim();
+            const buyerPhone = document.getElementById('edit-buyer-phone').value.trim();
+            const note = document.getElementById('edit-buyer-note').value.trim();
+
+            if (status === 'available') {
+                tickets[numStr] = {
+                    number: numStr,
+                    status: 'available',
+                    seller: '',
+                    buyerName: '',
+                    buyerPhone: '',
+                    note: ''
+                };
+            } else {
+                tickets[numStr] = {
+                    number: numStr,
+                    status: status,
+                    seller: sellerName || 'Responsables',
+                    buyerName: buyerName || (status === 'sold' ? 'Vendido' : 'Apartado'),
+                    buyerPhone: buyerPhone,
+                    note: note || 'Pago en efectivo'
+                };
+            }
+
+            saveTicketsToStorage();
+            renderGrid();
+            updateStats();
+            closeModal('admin-edit-modal');
+            showToast(`Boleto #${numStr} actualizado.`, 'success');
+        }
+
+        // --- LISTA DE COMPRADORES Y ENCARGADOS ---
+        function openBuyersModal() {
+            document.getElementById('search-buyers-input').value = '';
+            populateSellerFilterDropdown();
+            renderBuyersTable();
+            openModal('buyers-list-modal');
+        }
+
+        function populateSellerFilterDropdown() {
+            const select = document.getElementById('filter-seller-select');
+            const sellerSet = new Set();
+            Object.values(tickets).forEach(t => {
+                if (t.status !== 'available') {
+                    sellerSet.add((t.seller && t.seller.trim()) ? t.seller.trim() : 'Sin asignar');
+                }
+            });
+
+            let html = `<option value="ALL">Todos los Vendedores / Encargados</option>`;
+            Array.from(sellerSet).sort().forEach(s => {
+                html += `<option value="${s}">${s}</option>`;
+            });
+            select.innerHTML = html;
+        }
+
+        function renderBuyersTable() {
+            const query = document.getElementById('search-buyers-input').value.toLowerCase().trim();
+            const selectedSeller = document.getElementById('filter-seller-select').value;
+            const tbody = document.getElementById('buyers-table-body');
+            tbody.innerHTML = '';
+
+            const occupied = Object.values(tickets).filter(t => t.status !== 'available');
+            const filtered = occupied.filter(t => {
+                const ticketSeller = (t.seller && t.seller.trim()) ? t.seller.trim() : 'Sin asignar';
+                const matchesSeller = (selectedSeller === 'ALL') || (ticketSeller === selectedSeller);
+                const matchesQuery =
+                    t.number.includes(query) ||
+                    ticketSeller.toLowerCase().includes(query) ||
+                    (t.buyerName && t.buyerName.toLowerCase().includes(query)) ||
+                    (t.buyerPhone && t.buyerPhone.includes(query));
+                return matchesSeller && matchesQuery;
+            });
+
+            // Banner de resumen cuando se filtra por un vendedor específico
+            const banner = document.getElementById('filtered-seller-banner');
+            if (selectedSeller !== 'ALL') {
+                const soldBySeller = filtered.filter(t => t.status === 'sold').length;
+                const reservedBySeller = filtered.filter(t => t.status === 'reserved').length;
+                document.getElementById('filtered-seller-title').textContent =
+                    `Encargado: ${selectedSeller} (${soldBySeller} vendidos, ${reservedBySeller} apartados)`;
+                document.getElementById('filtered-seller-cash').textContent =
+                    `Efectivo a entregar: $${(soldBySeller * TICKET_PRICE).toLocaleString()}`;
+                banner.classList.remove('hidden');
+            } else {
+                banner.classList.add('hidden');
+            }
+
+            document.getElementById('buyers-modal-summary').textContent = `Mostrando ${filtered.length} de ${occupied.length} boletos ocupados`;
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="py-6 text-center text-slate-400">No se encontraron registros</td></tr>`;
+                return;
+            }
+
+            filtered.forEach(t => {
+                const statusBadge = t.status === 'sold'
+                    ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[10px]">Vendido</span>`
+                    : `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold text-[10px]">Apartado</span>`;
+
+                const sellerLabel = (t.seller && t.seller.trim()) ? t.seller : 'Sin asignar';
+
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-slate-50';
+                tr.innerHTML = `
+                    <td class="py-2.5 px-2 font-display font-extrabold text-navy-900">${t.number}</td>
+                    <td class="py-2.5 px-2">${statusBadge}</td>
+                    <td class="py-2.5 px-2">
+                        <span class="inline-block px-2 py-0.5 rounded-md bg-blue-50 text-navy-900 border border-blue-200 font-bold text-[11px]">
+                            ${sellerLabel}
+                        </span>
+                    </td>
+                    <td class="py-2.5 px-2 font-medium text-slate-800">
+                        ${t.buyerName || '-'}
+                        ${t.note ? `<span class="block text-[10px] text-slate-400">${t.note}</span>` : ''}
+                    </td>
+                    <td class="py-2.5 px-2 font-mono text-xs text-slate-600">${t.buyerPhone || '-'}</td>
+                    <td class="py-2.5 px-2 text-right">
+                        <div class="inline-flex items-center justify-end gap-1.5">
+                            <button onclick="openDigitalTicketModal('${t.number}')" title="Generar Boleto Digital" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-gold-400 text-navy-950 border border-amber-300 font-bold text-[11px] transition cursor-pointer">
+                                🎟️ Boleto
+                            </button>
+                            <button onclick="closeModal('buyers-list-modal'); openAdminEditModal('${t.number}')" class="px-2.5 py-1 rounded-lg bg-slate-200 hover:bg-navy-900 hover:text-white text-slate-700 font-bold text-[11px] transition cursor-pointer">
+                                Editar
+                            </button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // --- GENERADOR OFICIAL DE BOLETOS DIGITALES (PNG VÍA HTML5 CANVAS) ---
+        let currentTicketPreviewNum = null;
+        let isMultiTicketPreview = false;
+        let currentTicketDataUrl = '';
+
+        function saveAndGenerateTicket() {
+            const numStr = document.getElementById('edit-ticket-num').value;
+            const status = document.querySelector('input[name="ticket-status"]:checked').value;
+
+            if (status === 'available') {
+                showToast('Marca el boleto como Vendido o Apartado para generar el comprobante.', 'error');
+                return;
+            }
+
+            const sellerName = document.getElementById('edit-seller-name').value.trim();
+            const buyerName = document.getElementById('edit-buyer-name').value.trim();
+            const buyerPhone = document.getElementById('edit-buyer-phone').value.trim();
+            const note = document.getElementById('edit-buyer-note').value.trim();
+
+            tickets[numStr] = {
+                number: numStr,
+                status: status,
+                seller: sellerName || 'Responsables',
+                buyerName: buyerName || (status === 'sold' ? 'Participante Solidario' : 'Apartado'),
+                buyerPhone: buyerPhone,
+                note: note || 'Pago en efectivo'
+            };
+
+            saveTicketsToStorage();
+            renderGrid();
+            updateStats();
+            closeModal('admin-edit-modal');
+            openDigitalTicketModal(numStr);
+        }
+
+        function openDigitalTicketModal(numStr) {
+            const ticket = tickets[numStr];
+            if (!ticket || ticket.status === 'available') {
+                showToast('Este número aún está disponible.', 'info');
+                return;
+            }
+
+            currentTicketPreviewNum = numStr;
+            isMultiTicketPreview = false;
+
+            // Verificar si el comprador tiene múltiples números registrados con el mismo nombre
+            const relatedTickets = getBuyerRelatedTickets(ticket);
+            const multiBar = document.getElementById('multi-ticket-toggle-bar');
+            const toggleBtn = document.getElementById('btn-toggle-multi-ticket');
+
+            if (relatedTickets.length > 1) {
+                multiBar.classList.remove('hidden');
+                document.getElementById('multi-ticket-label').textContent =
+                    `${relatedTickets.length} boletos de ${ticket.buyerName}`;
+                toggleBtn.textContent = 'Ver Todos Juntos';
+            } else {
+                multiBar.classList.add('hidden');
+            }
+
+            renderDigitalTicketCanvas();
+            openModal('digital-ticket-modal');
+        }
+
+        function toggleMultiTicketMode() {
+            isMultiTicketPreview = !isMultiTicketPreview;
+            const toggleBtn = document.getElementById('btn-toggle-multi-ticket');
+            toggleBtn.textContent = isMultiTicketPreview ? 'Ver Solo Este N°' : 'Ver Todos Juntos';
+            renderDigitalTicketCanvas();
+        }
+
+        function getBuyerRelatedTickets(baseTicket) {
+            const cleanName = (baseTicket.buyerName || '').trim().toLowerCase();
+            if (!cleanName || cleanName === 'vendido' || cleanName === 'vendido (flyer)' || cleanName === 'apartado' || cleanName === 'participante solidario') {
+                return [baseTicket];
+            }
+            return Object.values(tickets).filter(t =>
+                t.status !== 'available' &&
+                (t.buyerName || '').trim().toLowerCase() === cleanName
+            );
+        }
+
+        // Genera un código de verificación determinístico único para evitar falsificaciones
+        function generateVerificationCode(numbersList, buyerName) {
+            const seed = `${numbersList.join('-')}|${(buyerName || '').toUpperCase()}|JOSMAN2026`;
+            let hash = 5381;
+            for (let i = 0; i < seed.length; i++) {
+                hash = ((hash << 5) + hash) + seed.charCodeAt(i);
+                hash = hash & 0x7fffffff;
+            }
+            const hexCode = hash.toString(16).toUpperCase().padStart(6, '0').slice(0, 6);
+            const numTag = numbersList.length === 1 ? numbersList[0].padStart(3, '0') : `M${numbersList.length.toString().padStart(2, '0')}`;
+            return `JL-2026-${numTag}-${hexCode}`;
+        }
+
+        function drawRoundedRect(ctx, x, y, width, height, radius) {
+            ctx.beginPath();
+            ctx.moveTo(x + radius, y);
+            ctx.lineTo(x + width - radius, y);
+            ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+            ctx.lineTo(x + width, y + height - radius);
+            ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+            ctx.lineTo(x + radius, y + height);
+            ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+            ctx.lineTo(x, y + radius);
+            ctx.quadraticCurveTo(x, y, x + radius, y);
+            ctx.closePath();
+        }
+
+        function renderDigitalTicketCanvas() {
+            const baseTicket = tickets[currentTicketPreviewNum];
+            if (!baseTicket) return;
+
+            const targetTickets = isMultiTicketPreview ? getBuyerRelatedTickets(baseTicket) : [baseTicket];
+            const numbersList = targetTickets.map(t => t.number).sort();
+            const isPaid = targetTickets.every(t => t.status === 'sold');
+            const totalAmount = numbersList.length * TICKET_PRICE;
+
+            const buyerDisplay = (baseTicket.buyerName && baseTicket.buyerName !== 'Vendido' && baseTicket.buyerName !== 'Vendido (Flyer)')
+                ? baseTicket.buyerName
+                : 'Participante Solidario';
+            const sellerDisplay = (baseTicket.seller && baseTicket.seller !== 'Responsables (Flyer)')
+                ? baseTicket.seller
+                : 'Rosmary / Leidy Contreras';
+            const phoneDisplay = baseTicket.buyerPhone || 'No registrado';
+            const folioCode = generateVerificationCode(numbersList, buyerDisplay);
+
+            const canvas = document.getElementById('digital-ticket-canvas');
+            const ctx = canvas.getContext('2d');
+            const W = 600;
+            const H = 920;
+
+            ctx.clearRect(0, 0, W, H);
+
+            // 1. Fondo degradado azul marino profundo
+            const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+            bgGrad.addColorStop(0, '#040d21');
+            bgGrad.addColorStop(0.5, '#0D2B5B');
+            bgGrad.addColorStop(1, '#071736');
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, W, H);
+
+            // Patrón de puntos sutiles en el fondo
+            ctx.fillStyle = 'rgba(255, 210, 0, 0.06)';
+            for (let px = 24; px < W; px += 28) {
+                for (let py = 24; py < H; py += 28) {
+                    ctx.beginPath();
+                    ctx.arc(px, py, 1.5, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+
+            // 2. Marco exterior dorado del boleto
+            drawRoundedRect(ctx, 24, 24, W - 48, H - 48, 28);
+            ctx.strokeStyle = '#FFD200';
+            ctx.lineWidth = 4;
+            ctx.stroke();
+
+            drawRoundedRect(ctx, 34, 34, W - 68, H - 68, 22);
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.2)';
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+
+            // 3. Encabezado del Boleto
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#FFD200';
+            ctx.font = '800 18px Inter, sans-serif';
+            ctx.fillText('💛 BOLETO OFICIAL DE PARTICIPACIÓN 💛', W / 2, 78);
+
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = '900 40px Poppins, sans-serif';
+            ctx.fillText('SORTEO SOLIDARIO', W / 2, 126);
+
+            ctx.fillStyle = '#93C5FD';
+            ctx.font = '600 18px Inter, sans-serif';
+            ctx.fillText('A beneficio de', W / 2, 158);
+
+            ctx.fillStyle = '#FFD200';
+            ctx.font = '900 32px Poppins, sans-serif';
+            ctx.fillText('JOSMAN LUGO', W / 2, 194);
+
+            // 4. Banner Premio $1,000 USD
+            drawRoundedRect(ctx, 110, 214, W - 220, 54, 16);
+            const prizeGrad = ctx.createLinearGradient(110, 214, W - 110, 268);
+            prizeGrad.addColorStop(0, '#D61C1C');
+            prizeGrad.addColorStop(1, '#991B1B');
+            ctx.fillStyle = prizeGrad;
+            ctx.fill();
+            ctx.strokeStyle = '#FFD200';
+            ctx.lineWidth = 2.5;
+            ctx.stroke();
+
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = '900 28px Poppins, sans-serif';
+            ctx.fillText('PREMIO: $1,000 USD', W / 2, 250);
+
+            // 5. Caja Central del Número Jugado
+            drawRoundedRect(ctx, 64, 290, W - 128, 225, 24);
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fill();
+            ctx.strokeStyle = '#FFD200';
+            ctx.lineWidth = 4;
+            ctx.stroke();
+
+            ctx.fillStyle = '#475569';
+            ctx.font = '800 16px Inter, sans-serif';
+            ctx.fillText(numbersList.length > 1 ? 'NÚMEROS JUGADOS' : 'NÚMERO JUGADO', W / 2, 324);
+
+            // Número(s) en gigante
+            ctx.fillStyle = '#040d21';
+            if (numbersList.length === 1) {
+                ctx.font = '900 112px Poppins, sans-serif';
+                ctx.fillText(numbersList[0], W / 2, 432);
+            } else if (numbersList.length <= 4) {
+                ctx.font = '900 54px Poppins, sans-serif';
+                ctx.fillText(numbersList.join(' • '), W / 2, 418);
+            } else {
+                ctx.font = '900 34px Poppins, sans-serif';
+                const mid = Math.ceil(numbersList.length / 2);
+                ctx.fillText(numbersList.slice(0, mid).join(' - '), W / 2, 392);
+                ctx.fillText(numbersList.slice(mid).join(' - '), W / 2, 436);
+            }
+
+            // Sello de Estado (PAGADO o APARTADO)
+            const badgeW = 290;
+            const badgeH = 42;
+            drawRoundedRect(ctx, (W - badgeW) / 2, 456, badgeW, badgeH, 21);
+            ctx.fillStyle = isPaid ? '#059669' : '#D97706';
+            ctx.fill();
+
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = '800 18px Inter, sans-serif';
+            const statusText = isPaid
+                ? `✅ PAGADO • $${totalAmount} USD`
+                : `⏳ APARTADO • $${totalAmount} USD`;
+            ctx.fillText(statusText, W / 2, 483);
+
+            // 6. Línea de perforación tipo ticket de rifa con muescas laterales
+            ctx.save();
+            ctx.beginPath();
+            ctx.setLineDash([10, 8]);
+            ctx.moveTo(45, 542);
+            ctx.lineTo(W - 45, 542);
+            ctx.strokeStyle = 'rgba(255, 210, 0, 0.65)';
+            ctx.lineWidth = 2.5;
+            ctx.stroke();
+            ctx.restore();
+
+            // Muescas semicirculares laterales
+            ctx.fillStyle = '#040d21';
+            ctx.beginPath();
+            ctx.arc(24, 542, 16, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = '#FFD200';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.arc(W - 24, 542, 16, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // 7. Datos del Participante y Detalles del Sorteo
+            const drawDetailRow = (label, value, yPos, highlight = false) => {
+                ctx.textAlign = 'left';
+                ctx.fillStyle = '#93C5FD';
+                ctx.font = '700 15px Inter, sans-serif';
+                ctx.fillText(label, 64, yPos);
+
+                ctx.textAlign = 'right';
+                ctx.fillStyle = highlight ? '#FFD200' : '#FFFFFF';
+                ctx.font = highlight ? '800 18px Inter, sans-serif' : '700 17px Inter, sans-serif';
+                const maxText = value.length > 28 ? value.slice(0, 26) + '...' : value;
+                ctx.fillText(maxText, W - 64, yPos);
+            };
+
+            drawDetailRow('PARTICIPANTE:', buyerDisplay.toUpperCase(), 584, true);
+            drawDetailRow('TELÉFONO:', phoneDisplay, 618, false);
+            drawDetailRow('VENDEDOR AUTORIZADO:', sellerDisplay, 652, false);
+            drawDetailRow('FECHA DEL SORTEO:', '12 de Diciembre • 10:10 PM', 686, true);
+            drawDetailRow('LOTERÍA:', 'Lotería del Táchira (Triple A)', 720, false);
+            drawDetailRow('RESPONSABLES:', 'Rosmary y Leidy Contreras', 754, false);
+
+            // 8. Pie de página con Folio Único y Código de Barras Visual
+            drawRoundedRect(ctx, 64, 780, W - 128, 92, 16);
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
+            ctx.fill();
+
+            // Dibujar código de barras determinístico
+            const barStartX = 140;
+            const barWidthTotal = W - 280;
+            const barCount = 46;
+            const step = barWidthTotal / barCount;
+            ctx.fillStyle = '#FFFFFF';
+            for (let b = 0; b < barCount; b++) {
+                const charCode = folioCode.charCodeAt(b % folioCode.length);
+                const wBar = ((charCode + b) % 3 === 0) ? step * 0.65 : step * 0.32;
+                ctx.fillRect(barStartX + b * step, 792, wBar, 38);
+            }
+
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#FFD200';
+            ctx.font = '700 15px monospace';
+            ctx.fillText(`FOLIO OFICIAL: ${folioCode}`, W / 2, 854);
+
+            // Exportar a imagen PNG y mostrar en vista previa
+            currentTicketDataUrl = canvas.toDataURL('image/png');
+            document.getElementById('digital-ticket-preview-img').src = currentTicketDataUrl;
+        }
+
+        function getTicketFileName() {
+            const baseTicket = tickets[currentTicketPreviewNum];
+            const targetTickets = isMultiTicketPreview ? getBuyerRelatedTickets(baseTicket) : [baseTicket];
+            const numsTag = targetTickets.map(t => t.number).sort().join('-');
+            return `Boleto_Sorteo_JosmanLugo_N${numsTag}.png`;
+        }
+
+        function downloadDigitalTicketPNG() {
+            if (!currentTicketDataUrl) return;
+            const link = document.createElement('a');
+            link.href = currentTicketDataUrl;
+            link.download = getTicketFileName();
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast('¡Boleto digital descargado en PNG!', 'success');
+        }
+
+        async function shareDigitalTicketWhatsApp() {
+            if (!currentTicketDataUrl) return;
+            const baseTicket = tickets[currentTicketPreviewNum];
+            const targetTickets = isMultiTicketPreview ? getBuyerRelatedTickets(baseTicket) : [baseTicket];
+            const numsList = targetTickets.map(t => t.number).sort();
+            const isPaid = targetTickets.every(t => t.status === 'sold');
+            const buyerName = (baseTicket.buyerName && baseTicket.buyerName !== 'Vendido' && baseTicket.buyerName !== 'Vendido (Flyer)')
+                ? baseTicket.buyerName
+                : 'amigo(a)';
+
+            const shareText = `🎟️ *BOLETO OFICIAL - SORTEO SOLIDARIO*\n` +
+                `💛 A beneficio de *Josman Lugo* (Premio: $1,000)\n\n` +
+                `👤 *Participante:* ${buyerName}\n` +
+                `🔢 *Número(s):* ${numsList.join(', ')}\n` +
+                `📌 *Estado:* ${isPaid ? '✅ PAGADO' : '⏳ APARTADO'}\n` +
+                `📅 *Sorteo:* 12 de Diciembre • Lotería del Táchira Triple A (10:10 PM)\n\n` +
+                `¡Muchas gracias por tu valioso apoyo y mucha suerte! 🙏`;
+
+            try {
+                // Intentar compartir archivo PNG directamente mediante Web Share API (móviles)
+                const res = await fetch(currentTicketDataUrl);
+                const blob = await res.blob();
+                const file = new File([blob], getTicketFileName(), { type: 'image/png' });
+
+                if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                    await navigator.share({
+                        files: [file],
+                        title: 'Boleto Oficial - Sorteo Josman Lugo',
+                        text: shareText
+                    });
+                    showToast('¡Boleto compartido exitosamente!', 'success');
+                    return;
+                }
+            } catch (err) {
+                if (err.name === 'AbortError') return; // Usuario canceló el diálogo nativo
+                console.warn('Web Share con archivos no disponible, usando respaldo:', err);
+            }
+
+            // Respaldo para PC/Navegadores sin soporte de envío directo de imagen:
+            // Descarga la imagen PNG y abre WhatsApp con el mensaje y teléfono del comprador
+            downloadDigitalTicketPNG();
+
+            let cleanPhone = (baseTicket.buyerPhone || '').replace(/\D/g, '');
+            if (cleanPhone.startsWith('04')) {
+                cleanPhone = '58' + cleanPhone.slice(1);
+            }
+
+            const waBase = cleanPhone ? `https://wa.me/${cleanPhone}` : `https://wa.me/`;
+            const waUrl = `${waBase}?text=${encodeURIComponent(shareText)}`;
+            window.open(waUrl, '_blank');
+            showToast('Boleto descargado. Adjúntalo en el chat de WhatsApp abierto.', 'info');
+        }
+
+        function copySummaryToClipboard() {
+            const avail = [];
+            const reserved = [];
+            let soldCount = 0;
+
+            Object.values(tickets).forEach(t => {
+                if (t.status === 'available') avail.push(t.number);
+                else if (t.status === 'reserved') reserved.push(`${t.number} (${t.buyerName} - Enc: ${t.seller || 'N/A'})`);
+                else soldCount++;
+            });
+
+            let text = `🎟️ *SORTEO SOLIDARIO - JOSMAN LUGO ($1000)*\n`;
+            text += `📅 12 de Diciembre | Lotería del Táchira Triple A (10:10 PM)\n`;
+            text += `💵 Valor del boleto: $20 (Pago en Efectivo)\n`;
+            text += `✅ Vendidos: ${soldCount} | ⏳ Apartados: ${reserved.length} | 🟢 Disponibles: ${avail.length}\n\n`;
+            text += `🟢 *NÚMEROS DISPONIBLES (${avail.length}):*\n${avail.join(' - ')}\n`;
+            if (reserved.length > 0) {
+                text += `\n⏳ *APARTADOS PENDIENTES:*\n${reserved.join(', ')}`;
+            }
+
+            copyText(text, 'Resumen completo');
+        }
+
+        function exportCSV() {
+            const headers = ['Numero', 'Estado', 'Vendedor_Encargado', 'Comprador', 'Telefono', 'Monto_Efectivo_USD', 'Nota'];
+            const rows = Object.values(tickets).map(t => {
+                const monto = t.status === 'sold' ? TICKET_PRICE : 0;
+                return [
+                    `"${t.number}"`,
+                    `"${t.status}"`,
+                    `"${(t.seller || '').replace(/"/g, '""')}"`,
+                    `"${(t.buyerName || '').replace(/"/g, '""')}"`,
+                    `"${(t.buyerPhone || '').replace(/"/g, '""')}"`,
+                    monto,
+                    `"${(t.note || '').replace(/"/g, '""')}"`
+                ].join(',');
+            });
+
+            const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `control-ventas-sorteo-josman-${new Date().toISOString().slice(0,10)}.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Archivo Excel (CSV) descargado.', 'success');
+        }
+
+        function saveTicketAdmin(event) {
+            event.preventDefault();
+            const numStr = document.getElementById('edit-ticket-num').value;
+            const status = document.querySelector('input[name="ticket-status"]:checked').value;
+            const buyerName = document.getElementById('edit-buyer-name').value.trim();
+            const buyerPhone = document.getElementById('edit-buyer-phone').value.trim();
+            const note = document.getElementById('edit-buyer-note').value.trim();
+
+            if (status === 'available') {
+                tickets[numStr] = {
+                    number: numStr,
+                    status: 'available',
+                    buyerName: '',
+                    buyerPhone: '',
+                    note: ''
+                };
+            } else {
+                tickets[numStr] = {
+                    number: numStr,
+                    status: status,
+                    buyerName: buyerName || (status === 'sold' ? 'Vendido' : 'Apartado'),
+                    buyerPhone: buyerPhone,
+                    note: note
+                };
+            }
+
+            saveTicketsToStorage();
+            renderGrid();
+            updateStats();
+            closeModal('admin-edit-modal');
+            showToast(`Boleto #${numStr} actualizado.`, 'success');
+        }
+
+        // --- LISTA DE COMPRADORES Y EXPORTACIÓN ---
+        function openBuyersModal() {
+            document.getElementById('search-buyers-input').value = '';
+            renderBuyersTable();
+            openModal('buyers-list-modal');
+        }
+
+        function renderBuyersTable() {
+            const query = document.getElementById('search-buyers-input').value.toLowerCase().trim();
+            const tbody = document.getElementById('buyers-table-body');
+            tbody.innerHTML = '';
+
+            const occupied = Object.values(tickets).filter(t => t.status !== 'available');
+            const filtered = occupied.filter(t =>
+                t.number.includes(query) ||
+                (t.buyerName && t.buyerName.toLowerCase().includes(query)) ||
+                (t.buyerPhone && t.buyerPhone.includes(query))
+            );
+
+            document.getElementById('buyers-modal-summary').textContent = `Mostrando ${filtered.length} de ${occupied.length} boletos ocupados`;
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-slate-400">No se encontraron registros</td></tr>`;
+                return;
+            }
+
+            filtered.forEach(t => {
+                const statusBadge = t.status === 'sold'
+                    ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[10px]">Vendido</span>`
+                    : `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold text-[10px]">Apartado</span>`;
+
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-slate-50';
+                tr.innerHTML = `
+                    <td class="py-2.5 px-2 font-display font-extrabold text-navy-900">${t.number}</td>
+                    <td class="py-2.5 px-2">${statusBadge}</td>
+                    <td class="py-2.5 px-2 font-medium text-slate-800">
+                        ${t.buyerName || '-'}
+                        ${t.note ? `<span class="block text-[10px] text-slate-400">${t.note}</span>` : ''}
+                    </td>
+                    <td class="py-2.5 px-2 font-mono text-xs text-slate-600">${t.buyerPhone || '-'}</td>
+                    <td class="py-2.5 px-2 text-right">
+                        <button onclick="closeModal('buyers-list-modal'); openAdminEditModal('${t.number}')" class="px-2.5 py-1 rounded-lg bg-slate-200 hover:bg-navy-900 hover:text-white text-slate-700 font-bold text-[11px] transition cursor-pointer">
+                            Editar
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function copySummaryToClipboard() {
+            const avail = [];
+            const reserved = [];
+            let soldCount = 0;
+
+            Object.values(tickets).forEach(t => {
+                if (t.status === 'available') avail.push(t.number);
+                else if (t.status === 'reserved') reserved.push(`${t.number} (${t.buyerName})`);
+                else soldCount++;
+            });
+
+            let text = `🎟️ *SORTEO SOLIDARIO - JOSMAN LUGO ($1000)*\n`;
+            text += `📅 12 de Diciembre | Lotería del Táchira Triple A (10:10 PM)\n`;
+            text += `✅ Vendidos: ${soldCount} | ⏳ Apartados: ${reserved.length} | 🟢 Disponibles: ${avail.length}\n\n`;
+            text += `🟢 *NÚMEROS DISPONIBLES (${avail.length}):*\n${avail.join(' - ')}\n`;
+            if (reserved.length > 0) {
+                text += `\n⏳ *APARTADOS PENDIENTES:*\n${reserved.join(', ')}`;
+            }
+
+            copyText(text, 'Resumen completo');
+        }
+
+        function exportJSON() {
+            const dataStr = JSON.stringify(tickets, null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `respaldo-sorteo-josman-${new Date().toISOString().slice(0,10)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Respaldo JSON descargado.', 'success');
+        }
+
+        function importJSON(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    if (parsed && Object.keys(parsed).length === 100) {
+                        tickets = parsed;
+                        saveTicketsToStorage();
+                        renderGrid();
+                        updateStats();
+                        showToast('Datos importados correctamente.', 'success');
+                    } else {
+                        showToast('El archivo no tiene el formato válido de 100 números.', 'error');
+                    }
+                } catch (err) {
+                    showToast('Error al leer el archivo JSON.', 'error');
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        // Vista limpia para tomar captura de pantalla del tablero actualizado
+        function toggleSnapshotMode() {
+            const body = document.body;
+            const exitBar = document.getElementById('snapshot-exit-bar');
+            const isClean = body.classList.toggle('clean-snapshot-mode');
+            if (isClean) {
+                exitBar.classList.remove('hidden');
+                currentFilter = 'all';
+                renderGrid();
+            } else {
+                exitBar.classList.add('hidden');
+            }
+        }
+
+        // Cambio de PIN y Reinicio
+        function openChangePinModal() {
+            document.getElementById('new-pin-input').value = '';
+            openModal('change-pin-modal');
+        }
+
+        function saveNewPin(event) {
+            event.preventDefault();
+            const newPin = document.getElementById('new-pin-input').value.trim();
+            if (newPin.length >= 4) {
+                adminPin = newPin;
+                localStorage.setItem(PIN_STORAGE_KEY, adminPin);
+                closeModal('change-pin-modal');
+                showToast('PIN actualizado correctamente.', 'success');
+            }
+        }
+
+        function openResetConfirmModal() {
+            openModal('reset-confirm-modal');
+        }
+
+        function executeResetBoard() {
+            tickets = createInitialTickets();
+            saveTicketsToStorage();
+            selectedNumbers.clear();
+            renderGrid();
+            updateStats();
+            closeModal('reset-confirm-modal');
+            showToast('Tablero restaurado al estado inicial del flyer.', 'info');
+        }
+
+        // --- UTILIDADES (MODALES, PORTAPAPELES, TOAST) ---
+        function openModal(id) {
+            const el = document.getElementById(id);
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+        }
+
+        function closeModal(id) {
+            const el = document.getElementById(id);
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+        }
+
+        function copyText(text, label) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast(`¡${label} copiado al portapapeles!`, 'success');
+            } catch (err) {
+                showToast('No se pudo copiar automáticamente.', 'error');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+
+            let bgClass = 'bg-navy-900 text-white border-navy-700';
+            let icon = 'ℹ️';
+            if (type === 'success') {
+                bgClass = 'bg-emerald-700 text-white border-emerald-500';
+                icon = '✅';
+            } else if (type === 'error') {
+                bgClass = 'bg-crimson-600 text-white border-crimson-400';
+                icon = '⚠️';
+            }
+
+            toast.className = `${bgClass} border px-4 py-3 rounded-xl shadow-xl text-xs sm:text-sm font-semibold flex items-center gap-2.5 transform transition-all duration-300 translate-y-0 opacity-100`;
+            toast.innerHTML = `<span>${icon}</span><span>${message}</span>`;
+
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.classList.add('opacity-0', '-translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
